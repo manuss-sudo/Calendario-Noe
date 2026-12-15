@@ -184,7 +184,7 @@ const calendar = document.getElementById('calendar');
 const overlay = document.getElementById('overlay');
 const now = new Date();
 const isDecember2026 = now.getFullYear() === 2026 && now.getMonth() === 11;
-const dayNow = 24; // COPIA DE REVISION: todos los dias desbloqueados para probar.
+const dayNow = isDecember2026 ? now.getDate() : (now > new Date(2026,11,24) ? 25 : 0);
 
 surprises.forEach((item,index)=>{
   const day=index+1;
